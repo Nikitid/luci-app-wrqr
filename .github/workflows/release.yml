@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
       - name: Verify release tag
         run: ./scripts/check-release-tag.sh "$GITHUB_REF_NAME"
-      - name: Validate and build IPK
+      - name: Validate
         run: ./scripts/ci-check.sh
       - name: Install SDK dependencies
         run: |
@@ -66,8 +66,6 @@ jobs:
         with:
           body_path: ${{ runner.temp }}/release-notes.md
           files: |
-            dist/*.ipk
-            dist/SHA256SUMS
             dist/apk/*
       - name: Notify shared feed
         continue-on-error: true
